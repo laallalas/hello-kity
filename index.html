@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanrio Hello Kitty Store – Official Kawaii Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #ff66b2; /* Hello Kitty Pink */
+            --color-secondary: #ffcc00; /* Hello Kitty Yellow */
+            --color-accent: #ff9966; /* Hello Kitty Orange */
+            --color-light: #fff0f5;
+            --color-dark: #333333;
+            --color-text: #555555;
+            --color-white: #ffffff;
+            --shadow: 0 5px 15px rgba(255, 102, 178, 0.15);
+            --transition: all 0.3s ease;
+            --border-radius: 20px;
+            --neon-glow: 0 0 10px rgba(255, 102, 178, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.6rem;
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: var(--color-white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.6rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 102, 178, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .section-title {
+            font-size: 4rem;
+            color: var(--color-dark);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+            border-radius: 2px;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--color-white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--color-primary);
+        }
+
+        .logo-icon {
+            color: var(--color-secondary);
+            margin-right: 10px;
+            font-size: 3.5rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 1.7rem;
+            padding: 8px 15px;
+            border-radius: 30px;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-primary);
+            background-color: rgba(255, 102, 178, 0.1);
+        }
+
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            right: 15px;
+            height: 3px;
+            background-color: var(--color-primary);
+            border-radius: 3px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            font-size: 2.2rem;
+            color: var(--color-dark);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            color: var(--color-primary);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-size: 1.2rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 2.5rem;
+            color: var(--color-dark);
+            cursor: pointer;
+        }
+
+        /* Main Content - Home Page */
+        .main-content {
+            padding: 40px 0;
+            min-height: calc(100vh - 300px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 102, 178, 0.1), rgba(255, 204, 0, 0.1));
+            border-radius: var(--border-radius);
+            padding: 60px 40px;
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '🌸';
+            position: absolute;
+            font-size: 200px;
+            color: rgba(255, 102, 178, 0.1);
+            top: -50px;
+            right: -30px;
+            transform: rotate(30deg);
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            color: var(--color-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            color: var(--color-primary);
+        }
+
+        .hero-text {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Featured Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: var(--color-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 102, 178, 0.2);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .product-price .old-price {
+            font-size: 1.6rem;
+            color: var(--color-text);
+            text-decoration: line-through;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 1.4rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: 60px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.7rem;
+        }
+
+        .about-images {
+            flex: 1;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .about-img {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .about-img-large {
+            grid-column: span 2;
+            height: 250px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .newsletter-title {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-text {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            outline: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--color-white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--color-primary);
+        }
+
+        .footer-col p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+            font-size: 1.6rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--color-primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        /* Cart Drawer */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background: var(--color-white);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            transition: right 0.4s ease;
+            z-index: 1100;
+            overflow-y: auto;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--color-light);
+        }
+
+        .cart-title {
+            font-size: 2.8rem;
+            color: var(--color-dark);
+        }
+
+        .cart-close {
+            font-size: 2.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--color-text);
+            transition: var(--transition);
+        }
+
+        .cart-close:hover {
+            color: var(--color-primary);
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--color-light);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: var(--color-dark);
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--color-light);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .cart-item-quantity {
+            font-weight: 700;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-item-remove {
+            margin-left: auto;
+            color: #ff6b6b;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.4rem;
+            transition: var(--transition);
+        }
+
+        .cart-item-remove:hover {
+            color: #ff0000;
+        }
+
+        .cart-total {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--color-dark);
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .cart-total span {
+            color: var(--color-primary);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1050;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Page-specific styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: var(--color-white);
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 60px;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+
+        .page-title {
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Catalog page */
+        .filters {
+            background-color: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-title {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-option {
+            padding: 8px 18px;
+            background-color: var(--color-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-option:hover, .filter-option.active {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        /* Contact page */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .contact-info {
+            background-color: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background-color: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--color-dark);
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--color-light);
+            border-radius: 15px;
+            font-size: 1.6rem;
+            font-family: 'Nunito', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            .nav {
+                gap: 15px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .cart-drawer {
+                width: 100%;
+                max-width: 380px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .page-title {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            
+            .hero, .about-section, .newsletter, .contact-info, .contact-form {
+                padding: 40px 20px;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <a href="#home" class="logo" onclick="navigateTo('home')">
+                <i class="fas fa-cat logo-icon"></i>
+                Hello Kitty Store
+            </a>
+            
+            <nav class="nav" id="main-nav">
+                <a href="#home" class="nav-link active" onclick="navigateTo('home')">Home</a>
+                <a href="#catalog" class="nav-link" onclick="navigateTo('catalog')">Catalog</a>
+                <a href="#about" class="nav-link" onclick="navigateTo('about')">About</a>
+                <a href="#contact" class="nav-link" onclick="navigateTo('contact')">Contact</a>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="#" class="icon-btn" id="search-btn">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="#" class="icon-btn" id="cart-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-count">3</span>
+                </a>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2 class="cart-title">Your Cart</h2>
+            <button class="cart-close" id="cart-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be loaded dynamically -->
+        </div>
+        
+        <div class="cart-total">
+            Total: <span id="cart-total-price">HK$ 558.00</span>
+        </div>
+        
+        <button class="btn" style="width: 100%; padding: 15px;" id="checkout-btn">Proceed to Checkout</button>
+    </div>
+
+    <!-- Main Content (changes based on page) -->
+    <main class="main-content" id="main-content">
+        <!-- Home Page (default) -->
+        <section id="home-page" class="page-content">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome to the <span>Hello Kitty</span> Universe!</h1>
+                    <p class="hero-text">Discover the cutest collection of Hello Kitty merchandise, from plush toys to fashion accessories. Spread happiness with every purchase!</p>
+                    <a href="#catalog" class="btn" onclick="navigateTo('catalog')">Shop Now</a>
+                </div>
+                <div class="hero-image">
+                    <img src="free-png.ru-153-300x370.png" alt="Hello Kitty Collection">
+                </div>
+            </div>
+
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid" id="featured-products">
+                <!-- Products will be loaded dynamically -->
+            </div>
+
+            <div class="about-section">
+                <h2 class="section-title">About Hello Kitty World</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Hello Kitty was created in 1974 by Yuko Shimizu for the Japanese company Sanrio[citation:3]. The character quickly became a global phenomenon, embodying the Japanese kawaii (cute) culture.</p>
+                        <p>Our Hello Kitty Store brings the magic of this beloved character to fans worldwide. Inspired by actual Hello Kitty boutiques[citation:5][citation:8], we offer an immersive shopping experience with vibrant colors and delightful products.</p>
+                        <p>The brand's philosophy of "Small Gift, Big Smile" means that even the smallest present can bring great joy[citation:5]. This ethos guides everything we do, from product selection to customer service.</p>
+                        <a href="#about" class="btn btn-outline" onclick="navigateTo('about')">Learn More</a>
+                    </div>
+                    <div class="about-images">
+                        <div class="about-img">
+                            <img src="1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png" alt="Hello Kitty Store Interior">
+                        </div>
+                        <div class="about-img">
+                            <img src="1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png" alt="Hello Kitty Products">
+                        </div>
+                        <div class="about-img about-img-large">
+                            <img src="1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png" alt="Hello Kitty Plush Collection">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter">
+                <h3 class="newsletter-title">Join the Hello Kitty Club!</h3>
+                <p class="newsletter-text">Subscribe to our newsletter and be the first to know about new arrivals, exclusive offers, and special events!</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                    <button type="submit" class="btn">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Catalog Page -->
+        <section id="catalog-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Hello Kitty Catalog</h1>
+                <p class="page-subtitle">Discover our adorable collection of Hello Kitty merchandise</p>
+            </div>
+            
+            <div class="container">
+                <div class="filters">
+                    <div class="filter-group">
+                        <h3 class="filter-title">Category</h3>
+                        <div class="filter-options">
+                            <div class="filter-option active" data-filter="all">All Products</div>
+                            <div class="filter-option" data-filter="plush">Plush Toys</div>
+                            <div class="filter-option" data-filter="clothing">Clothing</div>
+                            <div class="filter-option" data-filter="accessories">Accessories</div>
+                            <div class="filter-option" data-filter="home">Home Decor</div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h3 class="filter-title">Price Range</h3>
+                        <div class="filter-options">
+                            <div class="filter-option" data-price="all">All</div>
+                            <div class="filter-option" data-price="0-100">Under HK$100</div>
+                            <div class="filter-option" data-price="100-200">HK$100 - HK$200</div>
+                            <div class="filter-option" data-price="200-500">HK$200+</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="products-grid" id="catalog-products">
+                    <!-- Catalog products will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">About Hello Kitty</h1>
+                <p class="page-subtitle">The story behind the world's most famous cat</p>
+            </div>
+            
+            <div class="container">
+                <div class="about-section">
+                    <div class="about-content">
+                        <div class="about-text">
+                            <h2 class="section-title" style="text-align: left; font-size: 3rem;">Hello Kitty's History</h2>
+                            <p>Hello Kitty (ハロー・キティ) was born in 1974 in London, England, according to her backstory. Created by Sanrio designer Yuko Shimizu, she is actually named Kitty White[citation:3].</p>
+                            <p>The character's simple design - a white Japanese Bobtail cat with a red bow and no mouth - was intentional. Sanrio explains that without a mouth, Hello Kitty "speaks from the heart" and allows people to project their own feelings onto her[citation:3].</p>
+                            <p>Originally marketed to pre-adolescent girls, Hello Kitty's appeal has broadened to include teens and adults, becoming a retro brand for those who grew up with her[citation:3].</p>
+                            
+                            <h3 style="margin-top: 30px; font-size: 2.2rem;">Our Stores</h3>
+                            <p>Hello Kitty stores, like the Hollywood flagship, create immersive experiences with vibrant colors and nostalgic designs[citation:5]. The Hollywood store welcomes visitors with "konnichiwa" in neon colors and bids farewell with "arigato"[citation:5].</p>
+                            <p>These stores use orange, yellow, green, pink and white tones throughout their design, creating a joyful shopping environment[citation:5].</p>
+                        </div>
+                        <div class="about-images">
+                            <div class="about-img about-img-large">
+                                <img src="1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png" alt="Hello Kitty Store Display">
+                            </div>
+                            <div class="about-img">
+                                <img src="1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png" alt="Hello Kitty Character">
+                            </div>
+                            <div class="about-img">
+                                <img src="1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png" alt="Hello Kitty Products Display">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">Contact Us</h1>
+                <p class="page-subtitle">We'd love to hear from you! Get in touch with the Hello Kitty team.</p>
+            </div>
+            
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2 class="section-title" style="text-align: left; font-size: 3rem;">Get In Touch</h2>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 2rem; margin-bottom: 5px;">Visit Our Store</h3>
+                                <p>Hollywood & Highland Center<br>6801 Hollywood Blvd, Hollywood, CA</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 2rem; margin-bottom: 5px;">Call Us</h3>
+                                <p>+1 (323) 123-4567<br>Mon-Sat: 10am-9pm, Sun: 11am-7pm</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 2rem; margin-bottom: 5px;">Email Us</h3>
+                                <p>hello@hellokitty-store.com<br>We respond within 24 hours</p>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="#" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-pinterest-p"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h2 class="section-title" style="text-align: left; font-size: 3rem;">Send Message</h2>
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Your Name</label>
+                                <input type="text" class="form-input" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Your Email</label>
+                                <input type="email" class="form-input" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="subject">Subject</label>
+                                <input type="text" class="form-input" id="subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="message">Your Message</label>
+                                <textarea class="form-textarea" id="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Hello Kitty Store</h3>
+                    <p>Bringing joy and cuteness to the world since 2025. Official licensed merchandise from Sanrio.</p>
+                    <p>The smallest gift can bring the biggest smile[citation:5].</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+                        <li><a href="#catalog" onclick="navigateTo('catalog')">All Products</a></li>
+                        <li><a href="#about" onclick="navigateTo('about')">About Hello Kitty</a></li>
+                        <li><a href="#contact" onclick="navigateTo('contact')">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping Information</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Stay Connected</h3>
+                    <p>Follow us for updates, new arrivals, and exclusive offers!</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hello Kitty Store. Hello Kitty is a trademark of Sanrio Co., Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            { id: 1, title: "Hello Kitty Plush Toy", price: 298.00, category: "plush", image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png", featured: true },
+            { id: 2, title: "Hello Kitty Pyjamas", price: 186.00, category: "clothing", image: "cd9f1ffa488666a124a0f6ee105dbea5.jpg", featured: true },
+            { id: 3, title: "Spiderman x Hello Kitty Pyjama", price: 186.00, category: "clothing", image: "cd9f1ffa488666a124a0f6ee105dbea5.jpg", featured: true },
+            { id: 4, title: "Hello Kitty LEGO Figure", price: 93.00, originalPrice: 120.00, category: "accessories", image: "free-png.ru-153-300x370.png", featured: true },
+            { id: 5, title: "Hello Kitty Dinosaur Plush", price: 298.00, category: "plush", image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png", featured: false },
+            { id: 6, title: "Hello Kitty Tote Bag", price: 102.00, category: "accessories", image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png", featured: false },
+            { id: 7, title: "Hello Kitty Water Bottle", price: 78.00, category: "accessories", image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png", featured: false },
+            { id: 8, title: "Hello Kitty Bed Set", price: 245.00, category: "home", image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png", featured: false },
+            { id: 9, title: "Hello Kitty Backpack", price: 156.00, category: "accessories", image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png", featured: false },
+            { id: 10, title: "Hello Kitty Wall Art", price: 89.00, category: "home", image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png", featured: false },
+            { id: 11, title: "Hello Kitty Stationery Set", price: 45.00, category: "accessories", image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png", featured: false },
+            { id: 12, title: "Hello Kitty Hoodie", price: 210.00, category: "clothing", image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png", featured: false }
+        ];
+
+        // Cart State
+        let cart = [
+            { id: 1, title: "Hello Kitty Plush Toy", price: 298.00, quantity: 1, image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png" },
+            { id: 4, title: "Hello Kitty LEGO Figure", price: 93.00, quantity: 2, image: "1691072477_grizly-club-p-kartinki-khellou-kitti-bez-fona-21.png" }
+        ];
+
+        // DOM Elements
+        const cartDrawer = document.getElementById('cart-drawer');
+        const overlay = document.getElementById('overlay');
+        const cartBtn = document.getElementById('cart-btn');
+        const cartClose = document.getElementById('cart-close');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const cartCount = document.getElementById('cart-count');
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('main-nav');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const featuredProductsContainer = document.getElementById('featured-products');
+        const catalogProductsContainer = document.getElementById('catalog-products');
+        const filterOptions = document.querySelectorAll('.filter-option');
+        const pages = {
+            home: document.getElementById('home-page'),
+            catalog: document.getElementById('catalog-page'),
+            about: document.getElementById('about-page'),
+            contact: document.getElementById('contact-page')
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderFeaturedProducts();
+            renderCatalogProducts();
+            updateCart();
+            setupEventListeners();
+        });
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Cart toggle
+            cartBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openCart();
+            });
+            
+            cartClose.addEventListener('click', closeCart);
+            overlay.addEventListener('click', closeCart);
+            
+            // Mobile menu toggle
+            hamburger.addEventListener('click', toggleMobileMenu);
+            
+            // Filter functionality
+            filterOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options in the same group
+                    const parent = this.parentElement;
+                    const siblings = parent.querySelectorAll('.filter-option');
+                    siblings.forEach(sibling => sibling.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Apply filters
+                    applyFilters();
+                });
+            });
+            
+            // Newsletter form
+            const newsletterForm = document.getElementById('newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for subscribing to the Hello Kitty Club!');
+                    this.reset();
+                });
+            }
+            
+            // Contact form
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will get back to you soon.');
+                    this.reset();
+                });
+            }
+            
+            // Checkout button
+            const checkoutBtn = document.getElementById('checkout-btn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', function() {
+                    alert('Checkout functionality would be implemented in a real store. Your cart total is ' + cartTotalPrice.textContent);
+                    closeCart();
+                });
+            }
+        }
+
+        // Navigation between pages
+        function navigateTo(pageId) {
+            // Hide all pages
+            Object.values(pages).forEach(page => {
+                if (page) page.style.display = 'none';
+            });
+            
+            // Show selected page
+            if (pages[pageId]) {
+                pages[pageId].style.display = 'block';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${pageId}`) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                if (window.innerWidth <= 768 && nav.style.display === 'flex') {
+                    nav.style.display = 'none';
+                }
+                
+                // If navigating to catalog, apply filters
+                if (pageId === 'catalog') {
+                    applyFilters();
+                }
+            }
+        }
+
+        // Render featured products on home page
+        function renderFeaturedProducts() {
+            if (!featuredProductsContainer) return;
+            
+            featuredProductsContainer.innerHTML = '';
+            const featuredProducts = products.filter(product => product.featured);
+            
+            featuredProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                featuredProductsContainer.appendChild(productCard);
+            });
+        }
+
+        // Render all products on catalog page
+        function renderCatalogProducts() {
+            if (!catalogProductsContainer) return;
+            
+            catalogProductsContainer.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = createProductCard(product);
+                catalogProductsContainer.appendChild(productCard);
+            });
+        }
+
+        // Create product card HTML
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.category = product.category;
+            card.dataset.price = product.price;
+            
+            const hasDiscount = product.originalPrice;
+            
+            card.innerHTML = `
+                ${hasDiscount ? '<div class="product-badge">Sale</div>' : ''}
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.title}">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">${product.title}</h3>
+                    <div class="product-price">
+                        HK$${product.price.toFixed(2)}
+                        ${hasDiscount ? `<span class="old-price">HK$${product.originalPrice.toFixed(2)}</span>` : ''}
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn product-btn" data-id="${product.id}">Add to Cart</button>
+                        <button class="btn btn-outline product-btn" data-id="${product.id}" data-action="details">Details</button>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners to buttons
+            const addToCartBtn = card.querySelector('.product-btn[data-id]');
+            addToCartBtn.addEventListener('click', function() {
+                const productId = parseInt(this.dataset.id);
+                addToCart(productId);
+            });
+            
+            const detailsBtn = card.querySelector('.product-btn[data-action="details"]');
+            if (detailsBtn) {
+                detailsBtn.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.id);
+                    showProductDetails(productId);
+                });
+            }
+            
+            return card;
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    title: product.title,
+                    price: product.price,
+                    quantity: 1,
+                    image: product.image
+                });
+            }
+            
+            updateCart();
+            showNotification(`${product.title} added to cart!`);
+        }
+
+        // Update cart UI
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.title}">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-price">HK$${item.price.toFixed(2)}</div>
+                        <div class="cart-item-actions">
+                            <button class="quantity-btn" data-id="${item.id}" data-action="decrease">-</button>
+                            <span class="cart-item-quantity">${item.quantity}</span>
+                            <button class="quantity-btn" data-id="${item.id}" data-action="increase">+</button>
+                            <button class="cart-item-remove" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            // Update total
+            cartTotalPrice.textContent = `HK$ ${total.toFixed(2)}`;
+            
+            // Add event listeners to cart item buttons
+            document.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.id);
+                    const action = this.dataset.action;
+                    updateCartItemQuantity(productId, action);
+                });
+            });
+            
+            document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.id);
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        // Update cart item quantity
+        function updateCartItemQuantity(productId, action) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+            
+            if (action === 'increase') {
+                item.quantity += 1;
+            } else if (action === 'decrease' && item.quantity > 1) {
+                item.quantity -= 1;
+            }
+            
+            updateCart();
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            showNotification('Item removed from cart');
+        }
+
+        // Open cart drawer
+        function openCart() {
+            cartDrawer.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close cart drawer
+        function closeCart() {
+            cartDrawer.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            if (nav.style.display === 'flex') {
+                nav.style.display = 'none';
+            } else {
+                nav.style.display = 'flex';
+                nav.style.flexDirection = 'column';
+                nav.style.position = 'absolute';
+                nav.style.top = '100%';
+                nav.style.left = '0';
+                nav.style.right = '0';
+                nav.style.backgroundColor = 'var(--color-white)';
+                nav.style.padding = '20px';
+                nav.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                nav.style.zIndex = '100';
+            }
+        }
+
+        // Apply filters to catalog
+        function applyFilters() {
+            const activeCategory = document.querySelector('.filter-option[data-filter].active');
+            const activePrice = document.querySelector('.filter-option[data-price].active');
+            
+            const categoryFilter = activeCategory ? activeCategory.dataset.filter : 'all';
+            const priceFilter = activePrice ? activePrice.dataset.price : 'all';
+            
+            const productCards = document.querySelectorAll('#catalog-products .product-card');
+            
+            productCards.forEach(card => {
+                const category = card.dataset.category;
+                const price = parseFloat(card.dataset.price);
+                
+                let categoryMatch = categoryFilter === 'all' || category === categoryFilter;
+                let priceMatch = false;
+                
+                if (priceFilter === 'all') {
+                    priceMatch = true;
+                } else if (priceFilter === '0-100') {
+                    priceMatch = price < 100;
+                } else if (priceFilter === '100-200') {
+                    priceMatch = price >= 100 && price <= 200;
+                } else if (priceFilter === '200-500') {
+                    priceMatch = price > 200;
+                }
+                
+                if (categoryMatch && priceMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Show product details (simplified)
+        function showProductDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            // In a real app, this would open a modal or navigate to a product page
+            alert(`Product: ${product.title}\nPrice: HK$${product.price.toFixed(2)}\nCategory: ${product.category}\n\nDescription: This is an adorable Hello Kitty product that will bring joy to any fan!`);
+        }
+
+        // Show notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 2000;
+                font-weight: 600;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            // Add CSS for animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Make navigation work on page load
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.substring(1);
+            if (pages[hash]) {
+                navigateTo(hash);
+            }
+        });
+
+        // Initialize to home page
+        navigateTo('home');
+    </script>
+</body>
+</html>
